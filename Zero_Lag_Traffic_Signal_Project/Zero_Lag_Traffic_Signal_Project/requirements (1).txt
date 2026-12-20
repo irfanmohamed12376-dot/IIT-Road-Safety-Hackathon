@@ -1,0 +1,8 @@
+# Runtime dependencies (Python 3.10 - 3.12 recommended)
+ultralytics>=8.0.0     # YOLOv8 (pulls in PyTorch)
+opencv-python>=4.8.0   # Webcam capture and drawing
+numpy>=1.24
+pyserial>=3.5          # USB serial link to Arduino Uno
+
+# Testing
+pytest>=7.0

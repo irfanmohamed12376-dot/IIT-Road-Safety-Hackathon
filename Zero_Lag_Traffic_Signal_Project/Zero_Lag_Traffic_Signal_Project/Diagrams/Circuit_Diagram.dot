@@ -1,0 +1,21 @@
+digraph circuit {
+  graph [fontname="Arial", bgcolor="white", pad=0.4, rankdir=LR, nodesep=0.6, ranksep=0.9, splines=true];
+  node  [fontname="Arial", fontsize=12];
+  edge  [fontname="Arial", fontsize=11, arrowhead=none, color="#1B4F72", penwidth=1.5];
+
+  uno  [shape=box, style="rounded,filled", fillcolor="#1E3A5F", fontcolor="white", color="#22D3EE", width=2.2, height=2.2, margin=0.2,
+        label="ARDUINO UNO\n\nD8 (red)\nD9 (green)\nGND"];
+  r1   [shape=box, style=filled, fillcolor="white", label="R1\n220 Ω"];
+  r2   [shape=box, style=filled, fillcolor="white", label="R2\n220 Ω"];
+  ledr [shape=circle, style=filled, fillcolor="#EF4444", fontcolor="white", label="RED", width=0.9, fixedsize=true];
+  ledg [shape=circle, style=filled, fillcolor="#22C55E", fontcolor="white", label="GREEN", width=0.9, fixedsize=true];
+  gnd  [shape=box, style=filled, fillcolor="#E5E7E9", label="GND\n(common)"];
+
+  uno -> r1 [xlabel="D8"];
+  r1 -> ledr [xlabel="anode"];
+  ledr -> gnd [xlabel="cathode"];
+  uno -> r2 [xlabel="D9"];
+  r2 -> ledg [xlabel="anode"];
+  ledg -> gnd [xlabel="cathode"];
+  uno -> gnd [xlabel="GND pin", style=dashed];
+}

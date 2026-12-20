@@ -1,0 +1,28 @@
+digraph flow {
+  graph [fontname="Arial", bgcolor="white", pad=0.3, nodesep=0.3, ranksep=0.35];
+  node  [fontname="Arial", fontsize=12, color="#1B4F72", style=filled, fillcolor="#EAF6FB"];
+  edge  [color="#1B4F72", arrowsize=0.7, fontname="Arial", fontsize=10];
+
+  start  [shape=oval, label="Start", fillcolor="#D5F5E3", color="#1E8449"];
+  init   [shape=box, style="rounded,filled", label="Initialize webcam\nLoad YOLOv8 model\nConnect Arduino (PING/PONG)"];
+  red0   [shape=box, style="rounded,filled", label="Start in RED\nSend RED to Arduino"];
+  frame  [shape=box, style="rounded,filled", label="Capture frame"];
+  detect [shape=box, style="rounded,filled", label="Detect vehicles (YOLOv8)"];
+  count  [shape=box, style="rounded,filled", label="Count vehicles\n(median over 5 frames)"];
+  dens   [shape=box, style="rounded,filled", label="Estimate traffic density"];
+  chk1   [shape=diamond, label="RED phase\nfinished?", fillcolor="#FCF3CF", color="#B7950B"];
+  pick   [shape=box, style="rounded,filled", label="Choose green duration\nLOW 5 s / MEDIUM 8 s / HIGH 12 s"];
+  grn    [shape=box, style="rounded,filled", label="Send GREEN\nArduino lights green"];
+  chk2   [shape=diamond, label="GREEN phase\nfinished?", fillcolor="#FCF3CF", color="#B7950B"];
+  redb   [shape=box, style="rounded,filled", label="Send RED\nArduino lights red (3 s)"];
+  stop   [shape=oval, label="Quit (q)\nRelease camera,\nsend RED, close port", fillcolor="#FADBD8", color="#922B21"];
+
+  start -> init -> red0 -> frame -> detect -> count -> dens -> chk1;
+  chk1 -> frame [label="no"];
+  chk1 -> pick [label="yes"];
+  pick -> grn -> chk2;
+  chk2 -> chk2 [label="no: keep green", style=dashed];
+  chk2 -> redb [label="yes"];
+  redb -> frame [label="repeat"];
+  frame -> stop [label="q pressed", style=dashed, constraint=false];
+}

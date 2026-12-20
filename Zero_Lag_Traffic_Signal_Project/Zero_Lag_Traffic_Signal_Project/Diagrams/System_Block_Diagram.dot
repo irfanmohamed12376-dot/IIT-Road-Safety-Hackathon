@@ -1,0 +1,17 @@
+digraph block {
+  graph [rankdir=LR, fontname="Arial", bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.45];
+  node  [shape=box, style="rounded,filled", fillcolor="#EAF6FB", color="#1B4F72", fontname="Arial", fontsize=12, margin="0.15,0.08"];
+  edge  [color="#1B4F72", arrowsize=0.8, fontname="Arial", fontsize=10];
+
+  cam   [label="Laptop Webcam\n(live video)"];
+  ocv   [label="OpenCV\nVideo Capture"];
+  yolo  [label="YOLOv8\nVehicle Detection"];
+  cnt   [label="Vehicle\nCounting\n(median of 5 frames)"];
+  den   [label="Traffic Density\nClassification\nLOW / MEDIUM / HIGH"];
+  tim   [label="Adaptive Timing\n(config.py)\nRED 3 s, GREEN 5/8/12 s"];
+  ser   [label="USB Serial\n(PySerial, 9600 baud)"];
+  uno   [label="Arduino Uno\n(traffic_signal.ino)", fillcolor="#FDEBD0", color="#A04000"];
+  leds  [label="Red LED (D8)\nGreen LED (D9)", fillcolor="#FDEBD0", color="#A04000"];
+
+  cam -> ocv -> yolo -> cnt -> den -> tim -> ser -> uno -> leds;
+}
